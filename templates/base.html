@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AGRI·AI{% endblock %} — ML in Agriculture</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/agri-ai-favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<!-- GRID BACKGROUND -->
+<div class="grid-bg"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">AGRI<span>·AI</span></div>
+    <div class="boot-text" id="boot-text"></div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+  </div>
+</div>
+
+<script>
+// Independent failsafe: hide splash even if main script fails.
+(function () {
+  var visited = sessionStorage.getItem('agriAiVisited') === '1';
+
+  function openAppNow() {
+    var l = document.getElementById('loader');
+    if (!l) return;
+    l.classList.add('loader-exit');
+    document.body.classList.add('page-visible');
+    setTimeout(function () { l.style.display = 'none'; }, 600);
+    sessionStorage.setItem('agriAiVisited', '1');
+  }
+
+  if (visited) {
+    openAppNow();
+    return;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(openAppNow, 900);
+    });
+  } else {
+    setTimeout(openAppNow, 900);
+  }
+
+  window.addEventListener('load', function () {
+    setTimeout(openAppNow, 200);
+  });
+})();
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="{{ url_for('home_page') }}">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="leaf-path" d="M20 36 C8 28 4 16 8 6 C14 10 24 8 32 14 C38 20 36 32 20 36Z"
+            stroke="#00ff88" stroke-width="1.5" fill="rgba(0,255,136,0.08)"/>
+          <path d="M20 36 L20 18" stroke="#00ff88" stroke-width="1" opacity="0.5"/>
+          <circle class="pulse-dot" cx="20" cy="12" r="2" fill="#00ff88"/>
+        </svg>
+      </div>
+      <span class="logo-text">AGRI<span class="logo-ai">·AI</span></span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="{{ url_for('home_page') }}">
+        <span class="nav-icon">⬡</span> Home
+      </a>
+      <a class="nav-link" href="{{ url_for('about_page') }}">
+        <span class="nav-icon">⬡</span> About
+      </a>
+      <a class="nav-link" href="{{ url_for('categories_page') }}">
+        <span class="nav-icon">⬡</span> Diseases
+      </a>
+      <a class="nav-cta" href="{{ url_for('home_page') }}#upload-section">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Analyse Leaf
+      </a>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <span style="color:var(--primary);font-family:var(--font-head);letter-spacing:0.15em;">AGRI·AI</span>
+    &nbsp;·&nbsp; The Application of Machine Learning in Agriculture
+    &nbsp;·&nbsp; Final Year Project
+    &nbsp;·&nbsp; <a href="{{ url_for('about_page') }}">About</a>
+  </div>
+</footer>
+
+<script>
+/* ================================================
+   MASTER SCRIPT — loader, cursor, particles, nav
+   ================================================ */
+
+// ── BOOT SEQUENCE ──────────────────────────────
+const bootLines = [
+  '> Initialising AGRI·AI runtime...',
+  '> Loading CropNet-MobileNetV3 weights...',
+  '> System nominal. Welcome.',
+];
+const bootEl = document.getElementById('boot-text');
+const barEl  = document.getElementById('loader-bar');
+const loader = document.getElementById('loader');
+
+function forceOpenApp() {
+  if (!loader) return;
+  loader.classList.add('loader-exit');
+  document.body.classList.add('page-visible');
+  setTimeout(() => {
+    loader.style.display = 'none';
+  }, 500);
+}
+
+// Failsafe: never let the splash screen block the app.
+setTimeout(forceOpenApp, 2200);
+
+let li = 0, ci = 0;
+function typeNext() {
+  if (!bootEl || !barEl || !loader) {
+    forceOpenApp();
+    return;
+  }
+  if (li >= bootLines.length) {
+    barEl.style.width = '100%';
+    setTimeout(() => {
+      forceOpenApp();
+      initParticles();
+      animateReveal();
+    }, 500);
+    return;
+  }
+  const line = bootLines[li];
+  if (ci <= line.length) {
+    const pct = Math.round(((li * line.length + ci) / bootLines.reduce((a,l)=>a+l.length,0)) * 100);
+    barEl.style.width = Math.min(pct, 92) + '%';
+    bootEl.innerHTML = bootLines.slice(0, li).join('<br>') + '<br>' + line.slice(0, ci) + '<span style="opacity:.8">█</span>';
+    ci++;
+    setTimeout(typeNext, ci === 1 ? 40 : 18);
+  } else {
+    li++; ci = 0;
+    setTimeout(typeNext, 120);
+  }
+}
+try {
+  typeNext();
+} catch (e) {
+  forceOpenApp();
+}
+
+// ── CUSTOM CURSOR ──────────────────────────────
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = -200, my = -200, tx = -200, ty = -200;
+
+document.addEventListener('mousemove', e => {
+  if (!cur) return;
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+
+function animTrail() {
+  if (!trail) return;
+  tx += (mx - tx) * 0.14;
+  ty += (my - ty) * 0.14;
+  trail.style.left = tx + 'px'; trail.style.top = ty + 'px';
+  requestAnimationFrame(animTrail);
+}
+try {
+  animTrail();
+} catch (e) {
+  // Keep page interactive even if cursor animation fails.
+}
+
+document.querySelectorAll('a,button,[role=button],.disease-card,.tech-item,.scan-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    if (cur) cur.classList.add('cursor-hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    if (cur) cur.classList.remove('cursor-hover');
+  });
+});
+
+// ── PARTICLES ──────────────────────────────────
+function initParticles() {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.style.opacity = '1';
+  let W, H, pts;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    pts = Array.from({length: 60}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      r: Math.random()*1.5+.5,
+      a: Math.random()
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(0,255,136,${p.a * 0.5})`;
+      ctx.fill();
+    });
+    // connections
+    for(let i=0;i<pts.length;i++) {
+      for(let j=i+1;j<pts.length;j++) {
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120) {
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle = `rgba(0,255,136,${(1-d/120)*0.12})`;
+          ctx.lineWidth = .6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ── SCROLL REVEAL ──────────────────────────────
+function animateReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('revealed'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.scroll-reveal, .reveal').forEach(el => obs.observe(el));
+}
+
+// ── NAVBAR SCROLL ──────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (navbar) navbar.classList.toggle('nav-scrolled', window.scrollY > 20);
+});
+
+// ── HAMBURGER ──────────────────────────────────
+const ham = document.getElementById('nav-hamburger');
+const navLinks = document.getElementById('nav-links');
+if (ham && navLinks) {
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    navLinks.classList.toggle('nav-open');
+  });
+}
+
+// ── CURSOR ON NEW ELEMENTS (dynamic) ─────────────
+document.addEventListener('mouseover', e => {
+  if (!cur) return;
+  if(e.target.closest('a,button,[role=button],.disease-card,.tech-item,.upload-zone,.scan-card')) {
+    cur.classList.add('cursor-hover');
+  } else {
+    cur.classList.remove('cursor-hover');
+  }
+});
+</script>
+
+</body>
+</html>

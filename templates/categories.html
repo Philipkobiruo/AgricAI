@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Disease Categories{% endblock %}
+
+{% block content %}
+<div class="categories-page">
+
+  <div class="categories-header">
+    <div class="section-label reveal" style="justify-content:center;margin-bottom:1rem">Classification Targets</div>
+    <h1 class="section-title reveal">Cassava Disease Categories</h1>
+    <p class="reveal" style="color:var(--text-dim);font-size:0.95rem;margin-top:1rem;max-width:560px;margin-left:auto;margin-right:auto;transition-delay:0.1s">
+      Our AI recognises 5 categories. Hover or tap any card to reveal detailed information about each disease.
+    </p>
+  </div>
+
+  <section class="categories-visual-strip reveal">
+    <img src="{{ url_for('static', filename='images/CBB.jpg') }}" alt="Cassava sample 1">
+    <img src="{{ url_for('static', filename='images/CBSD.jpg') }}" alt="Cassava sample 2">
+    <img src="{{ url_for('static', filename='images/CGM.jpg') }}" alt="Cassava sample 3">
+    <img src="{{ url_for('static', filename='images/CMD.jpg') }}" alt="Cassava sample 4">
+    <img src="{{ url_for('static', filename='images/Healthy.jpg') }}" alt="Cassava sample 5">
+  </section>
+
+  <div class="disease-grid">
+
+    <!-- CBB -->
+    <div class="disease-card scroll-reveal" style="transition-delay:0.05s">
+      <div class="disease-card-inner">
+        <div class="disease-front">
+          <div class="disease-image-wrap">
+            <img src="{{ url_for('static', filename='images/CBB.jpg') }}" alt="Cassava Bacterial Blight">
+          </div>
+          <div class="disease-front-body">
+            <div class="disease-badge badge-severe">● Severe</div>
+            <div class="disease-front-name">Cassava Bacterial Blight</div>
+            <div class="disease-front-preview">Angular leaf spots, wilting, dieback — caused by Xanthomonas axonopodis pv. manihotis.</div>
+            <div class="flip-hint">⟳ Hover to learn more</div>
+          </div>
+        </div>
+        <div class="disease-back">
+          <div>
+            <div class="disease-back-title">Cassava Bacterial Blight</div>
+            <div class="disease-back-text">
+              The most destructive bacterial disease in cassava. Caused by <em>Xanthomonas axonopodis pv. manihotis</em>.
+              Symptoms include angular water-soaked leaf spots, wilting, stem dieback, and gum exudates.
+              Spreads through infected cuttings, rain splash, and farm tools. Can cause total yield loss
+              under severe infection. Major economic threat across Sub-Saharan Africa and South America.
+            </div>
+          </div>
+          <a class="disease-back-link" href="https://www.intechopen.com/books/cassava/cassava-bacterial-blight-a-devastating-disease-of-cassava" target="_blank">
+            Read Research Paper →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CBSD -->
+    <div class="disease-card scroll-reveal" style="transition-delay:0.1s">
+      <div class="disease-card-inner">
+        <div class="disease-front">
+          <div class="disease-image-wrap">
+            <img src="{{ url_for('static', filename='images/CBSD.jpg') }}" alt="Cassava Brown Streak Disease">
+          </div>
+          <div class="disease-front-body">
+            <div class="disease-badge badge-severe">● Severe</div>
+            <div class="disease-front-name">Cassava Brown Streak Disease</div>
+            <div class="disease-front-preview">Yellow-green feathery chlorosis on leaves, brown necrotic streaks on stems — a devastating East African disease.</div>
+            <div class="flip-hint">⟳ Hover to learn more</div>
+          </div>
+        </div>
+        <div class="disease-back">
+          <div>
+            <div class="disease-back-title">Cassava Brown Streak Disease</div>
+            <div class="disease-back-text">
+              Caused by two distinct viruses: <em>Cassava brown streak virus (CBSV)</em> and
+              <em>Ugandan cassava brown streak virus (UCBSV)</em>. Both belong to genus Ipomovirus, family Potyviridae.
+              First identified in Tanzania (1936), now widespread in coastal East Africa.
+              Produces characteristic brown corky necrosis inside tubers, causing complete post-harvest losses
+              even when leaves appear normal. Transmitted by whitefly <em>Bemisia tabaci</em>.
+            </div>
+          </div>
+          <a class="disease-back-link" href="https://www.cabi.org/isc/datasheet/17107" target="_blank">
+            View CABI Datasheet →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CGM -->
+    <div class="disease-card scroll-reveal" style="transition-delay:0.15s">
+      <div class="disease-card-inner">
+        <div class="disease-front">
+          <div class="disease-image-wrap">
+            <img src="{{ url_for('static', filename='images/CGM.jpg') }}" alt="Cassava Green Mottle">
+          </div>
+          <div class="disease-front-body">
+            <div class="disease-badge badge-moderate">● Moderate</div>
+            <div class="disease-front-name">Cassava Green Mottle</div>
+            <div class="disease-front-preview">Puckered leaves with faint yellow spots, twisted margins, and occasional severe stunting.</div>
+            <div class="flip-hint">⟳ Hover to learn more</div>
+          </div>
+        </div>
+        <div class="disease-back">
+          <div>
+            <div class="disease-back-title">Cassava Green Mottle</div>
+            <div class="disease-back-text">
+              Young leaves show puckering with faint to distinct yellow-green mosaic patterns and twisted margins.
+              Plants usually recover from symptoms but occasional severe stunting occurs.
+              Edible roots may be absent or woody when cooked in severe cases.
+              Spreads through infected cuttings and potentially seed. Most likely spreads
+              through diseased planting material in areas where cassava is propagated vegetatively.
+            </div>
+          </div>
+          <a class="disease-back-link" href="https://www.pestnet.org/fact_sheets/cassava_green_mottle_068.htm" target="_blank">
+            View PestNet Fact Sheet →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CMD -->
+    <div class="disease-card scroll-reveal" style="transition-delay:0.2s">
+      <div class="disease-card-inner">
+        <div class="disease-front">
+          <div class="disease-image-wrap">
+            <img src="{{ url_for('static', filename='images/CMD.jpg') }}" alt="Cassava Mosaic Disease">
+          </div>
+          <div class="disease-front-body">
+            <div class="disease-badge badge-warning">● High Impact</div>
+            <div class="disease-front-name">Cassava Mosaic Disease</div>
+            <div class="disease-front-preview">Most widespread cassava virus disease in Sub-Saharan Africa. Mosaic chlorosis, stunted leaves, reduced tuber formation.</div>
+            <div class="flip-hint">⟳ Hover to learn more</div>
+          </div>
+        </div>
+        <div class="disease-back">
+          <div>
+            <div class="disease-back-title">Cassava Mosaic Disease</div>
+            <div class="disease-back-text">
+              The most severe and widespread viral disease limiting cassava production in Sub-Saharan Africa.
+              Caused by African cassava mosaic begomoviruses. Produces mosaic, mottling, misshapen
+              and twisted leaflets, and an overall reduction in leaf and plant size.
+              Affected plants produce few or no tubers depending on severity and age at infection.
+              Transmitted by the whitefly <em>Bemisia tabaci</em>. Economic losses estimated at
+              $1–2 billion annually across Africa.
+            </div>
+          </div>
+          <a class="disease-back-link" href="https://www.apsnet.org/edcenter/apsnetfeatures/Pages/cassava.aspx" target="_blank">
+            APSNet Feature Article →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEALTHY -->
+    <div class="disease-card scroll-reveal" style="transition-delay:0.25s">
+      <div class="disease-card-inner">
+        <div class="disease-front">
+          <div class="disease-image-wrap">
+            <img src="{{ url_for('static', filename='images/Healthy.jpg') }}" alt="Healthy Cassava">
+          </div>
+          <div class="disease-front-body">
+            <div class="disease-badge badge-healthy">● Healthy</div>
+            <div class="disease-front-name">Healthy Cassava</div>
+            <div class="disease-front-preview">Vibrant, uniformly green leaves with no spots, discolouration, or deformation — indicative of a disease-free plant.</div>
+            <div class="flip-hint">⟳ Hover to learn more</div>
+          </div>
+        </div>
+        <div class="disease-back">
+          <div>
+            <div class="disease-back-title">Healthy Cassava Leaf</div>
+            <div class="disease-back-text">
+              A healthy cassava leaf displays uniform deep green colouration, a flat undistorted blade,
+              and no signs of chlorosis, necrosis, or lesions.
+              Cassava (<em>Manihot esculenta</em>) is a vital staple crop feeding over 800 million people worldwide,
+              particularly in Sub-Saharan Africa, South Asia, and Latin America.
+              The starchy tuberous root is the primary food source — protecting leaf health directly
+              protects food security and farmer income.
+            </div>
+          </div>
+          <a class="disease-back-link" href="{{ url_for('home_page') }}">
+            Analyse Your Leaf →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

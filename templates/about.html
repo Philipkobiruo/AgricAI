@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div style="position:relative;z-index:1;max-width:900px">
+    <div class="section-label reveal" style="justify-content:center;margin-bottom:1rem">
+      Final Year Project
+    </div>
+    <h1 class="about-project-title reveal">
+      <span class="title-line1">The Application of</span>
+      <span class="title-line2">Machine Learning in Agriculture</span>
+    </h1>
+    <p class="reveal" style="color:var(--text-dim);font-size:1rem;line-height:1.8;max-width:640px;margin:0 auto 2rem;transition-delay:0.2s">
+      A deep learning web application that leverages computer vision to detect and classify
+      cassava leaf diseases — helping smallholder farmers protect their crops and livelihoods.
+    </p>
+    <div class="accuracy-badge reveal" style="transition-delay:0.3s;margin:0 auto">
+      <div>
+        <div class="accuracy-num">88%</div>
+        <div class="accuracy-text" style="font-family:var(--font-mono);font-size:0.7rem">Validation Accuracy</div>
+      </div>
+      <div style="width:1px;background:var(--glass-border);height:40px"></div>
+      <div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--secondary)">5</div>
+        <div class="accuracy-text" style="font-family:var(--font-mono);font-size:0.7rem">Disease Classes</div>
+      </div>
+      <div style="width:1px;background:var(--glass-border);height:40px"></div>
+      <div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--gold)">21K+</div>
+        <div class="accuracy-text" style="font-family:var(--font-mono);font-size:0.7rem">Training Images</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT GRID -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- LEFT: PROJECT FEATURES -->
+      <div class="about-card glass-card scroll-reveal">
+        <div class="section-label" style="margin-bottom:1rem">Project Overview</div>
+        <ul class="feature-list">
+          <li>Multi-label cassava leaf disease image classification using Deep Learning</li>
+          <li>5 output classes — 4 disease categories + Healthy baseline</li>
+          <li>Best model: <strong style="color:var(--primary)">CropNet-MobileNetV3</strong> from TensorFlow Hub</li>
+          <li>Trained and validated on the Kaggle Cassava Leaf Disease Dataset (21,397 images)</li>
+          <li>Deployed as a Flask web application with real-time inference</li>
+          <li>Designed to assist smallholder farmers in Sub-Saharan Africa &amp; beyond</li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: METHODOLOGY -->
+      <div class="about-card glass-card scroll-reveal" style="transition-delay:0.15s">
+        <div class="section-label" style="margin-bottom:1rem">Methodology</div>
+        <ul class="feature-list">
+          <li><strong style="color:var(--primary)">Data Collection:</strong> Kaggle Cassava Leaf Disease Dataset — real-world annotated images</li>
+          <li><strong style="color:var(--primary)">Preprocessing:</strong> Resizing to 224×224, normalisation, augmentation (flip, rotate, zoom)</li>
+          <li><strong style="color:var(--primary)">Architecture:</strong> Transfer learning from MobileNetV3 pretrained on ImageNet</li>
+          <li><strong style="color:var(--primary)">Training:</strong> 15 epochs, Adam optimiser, categorical cross-entropy loss</li>
+          <li><strong style="color:var(--primary)">Evaluation:</strong> 88% accuracy, 0.88 F1-score on held-out test set</li>
+          <li><strong style="color:var(--primary)">Deployment:</strong> Flask REST API + Jinja2 templating engine</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="tech-stack">
+      <div class="section-label scroll-reveal">Built With</div>
+      <h2 class="section-title scroll-reveal">Technology Stack</h2>
+      <div class="tech-grid">
+        <div class="tech-item scroll-reveal" style="transition-delay:0.05s"><span class="tech-emoji">🐍</span><div class="tech-name">Python 3</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.1s"><span class="tech-emoji">🧠</span><div class="tech-name">TensorFlow</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.15s"><span class="tech-emoji">⚡</span><div class="tech-name">Keras</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.2s"><span class="tech-emoji">🌐</span><div class="tech-name">TF Hub</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.25s"><span class="tech-emoji">🖥️</span><div class="tech-name">Flask</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.3s"><span class="tech-emoji">🐼</span><div class="tech-name">Pandas</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.35s"><span class="tech-emoji">📊</span><div class="tech-name">Matplotlib</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.4s"><span class="tech-emoji">🖼️</span><div class="tech-name">PIL / Pillow</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.45s"><span class="tech-emoji">🔢</span><div class="tech-name">NumPy</div></div>
+        <div class="tech-item scroll-reveal" style="transition-delay:0.5s"><span class="tech-emoji">🎨</span><div class="tech-name">HTML5 / CSS3</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

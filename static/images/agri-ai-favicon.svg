@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#04110b"/>
+  <path d="M32 54C17 45 11 29 16 14C23 18 35 16 45 24C52 30 50 46 32 54Z" fill="rgba(0,255,136,0.12)" stroke="url(#g)" stroke-width="2"/>
+  <path d="M32 54V27" stroke="#00ff88" stroke-width="2" opacity="0.9"/>
+  <circle cx="32" cy="20" r="3" fill="#00ff88"/>
+  <text x="8" y="61" font-family="Arial, sans-serif" font-size="8" fill="#00d4ff">AGRI.AI</text>
+</svg>

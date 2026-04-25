@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Unrecognised Image{% endblock %}
+
+{% block content %}
+<div class="false-pred-page">
+  <div class="glass-card false-pred-card reveal">
+    <div class="false-pred-icon">🔍</div>
+    <h1 class="false-pred-title">Image Unrecognised</h1>
+    <p class="false-pred-text">
+      The AI could not confidently classify this image as a cassava leaf.<br><br>
+      For accurate results, please upload a <strong style="color:var(--primary)">clear, well-lit photo</strong>
+      of a cassava leaf — ideally showing the entire leaf blade against a natural background.
+    </p>
+    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);
+      background:rgba(255,107,53,0.05);border:1px solid rgba(255,107,53,0.2);
+      border-radius:8px;padding:1rem;text-align:left;margin-bottom:2rem">
+      <div style="color:var(--accent);margin-bottom:0.5rem;letter-spacing:0.2em">▶ TIPS</div>
+      <div>· Ensure the leaf fills most of the frame</div>
+      <div>· Use natural daylight, avoid heavy shadows</div>
+      <div>· Avoid blurry or very distant shots</div>
+    </div>
+    <a href="{{ url_for('home_page') }}" class="btn-neon" style="width:100%;justify-content:center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5"/></svg>
+      <span>Try Again</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

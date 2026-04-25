@@ -1,0 +1,615 @@
+FINAL YEAR PROJECT REPORT TEMPLATE VERSION
+(Formatted for Academic Submission)
+
+====================================================================
+TITLE PAGE
+====================================================================
+
+CASSAVA LEAF DISEASE DETECTION WEB-BASED DECISION SUPPORT SYSTEM
+
+A FINAL YEAR PROJECT REPORT
+
+BY
+
+STUDENT NAME: ___________________________________________
+MATRIC NUMBER: __________________________________________
+DEPARTMENT: _____________________________________________
+FACULTY: ________________________________________________
+INSTITUTION: ____________________________________________
+SESSION: ________________________________________________
+
+A PROJECT REPORT SUBMITTED TO THE DEPARTMENT OF __________________
+IN PARTIAL FULFILLMENT OF THE REQUIREMENTS FOR THE AWARD OF
+______________________________________________
+
+MONTH, YEAR
+
+[PAGE BREAK]
+
+====================================================================
+DECLARATION
+====================================================================
+
+I hereby declare that this project report titled "Cassava Leaf Disease Detection Web-Based Decision Support System" was carried out by me under the supervision of ____________________________ and has not been submitted, either wholly or in part, to any institution for any other academic award.
+
+Student Signature: ________________________
+Date: ________________________
+
+[PAGE BREAK]
+
+====================================================================
+CERTIFICATION
+====================================================================
+
+This is to certify that this project titled "Cassava Leaf Disease Detection Web-Based Decision Support System" was carried out by ____________________________, Matric Number ____________________________, in the Department of ____________________________, and has been approved for the award of ____________________________.
+
+Supervisor Name: ____________________________
+Signature: ____________________________
+Date: ____________________________
+
+Head of Department: ____________________________
+Signature: ____________________________
+Date: ____________________________
+
+External Examiner: ____________________________
+Signature: ____________________________
+Date: ____________________________
+
+[PAGE BREAK]
+
+====================================================================
+DEDICATION
+====================================================================
+
+This work is dedicated to God Almighty, my family, mentors, and all farmers whose commitment to food production inspires technological innovation in agriculture.
+
+[PAGE BREAK]
+
+====================================================================
+ACKNOWLEDGEMENTS
+====================================================================
+
+I sincerely appreciate my supervisor, lecturers, classmates, and family for their guidance, encouragement, and support throughout this project. I also acknowledge open-source communities and agricultural research institutions whose resources made this project implementation possible.
+
+[PAGE BREAK]
+
+====================================================================
+ABSTRACT
+====================================================================
+
+Cassava is one of the most important food security crops in Sub-Saharan Africa, yet its productivity is significantly reduced by foliar diseases such as Cassava Bacterial Blight, Cassava Brown Streak Disease, Cassava Green Mottle, and Cassava Mosaic Disease. Traditional diagnosis methods often depend on delayed expert inspection, creating treatment delays and preventable yield losses. This project presents a web-based cassava leaf disease detection and advisory system that accepts leaf image uploads and returns disease classification outputs with treatment recommendations.
+
+The system was implemented using Python and Flask for backend logic, HTML/CSS templates for user interaction, and machine learning integration design compatible with TensorFlow/TensorFlow Hub. The prototype supports image upload, route-based navigation, prediction output display, disease description, and treatment guidance. It also includes low-confidence fallback behavior and structure for real model deployment.
+
+System analysis and design were conducted using modular architecture principles, with emphasis on usability, maintainability, and practical field relevance. Testing covered route accessibility, upload workflow, output rendering, and operational consistency. Findings indicate that the platform is suitable as a decision-support tool for rapid preliminary diagnosis and can be improved through real-model deployment, confidence calibration, persistent data storage, multilingual support, and field validation studies.
+
+Keywords: Cassava, Plant Disease Detection, Web Application, Machine Learning, Flask, Agricultural Decision Support.
+
+[PAGE BREAK]
+
+====================================================================
+TABLE OF CONTENTS (AUTO-FILL DURING FINAL FORMATTING)
+====================================================================
+
+Title Page .................................................................... i
+Declaration ................................................................... ii
+Certification ................................................................ iii
+Dedication .................................................................... iv
+Acknowledgements ............................................................. v
+Abstract ...................................................................... vi
+Table of Contents .......................................................... vii
+List of Figures ........................................................... viii
+List of Tables ............................................................ ix
+
+Chapter Three: Methodology/System Analysis and Design ..................... xx
+3.1 Introduction to System Analysis ........................................ xx
+3.2 Research Methodology ................................................... xx
+3.3 Description of Existing System ......................................... xx
+3.4 The Proposed System .................................................... xx
+3.5 Significance and Challenges of Proposed System ......................... xx
+3.6 Data Collection ........................................................ xx
+3.7 Data Set Collection .................................................... xx
+3.8 System Design .......................................................... xx
+3.9 Design Methodology (Materials and Method) .............................. xx
+3.10 System Architecture ................................................... xx
+3.11 System UML Implementation ............................................. xx
+3.12 Performance Evaluation Metrics ........................................ xx
+
+Chapter Four: System Implementation and Testing ............................ xx
+4.1 Introduction ........................................................... xx
+4.2 Language Implementation ................................................ xx
+4.3 Choice of Programming Language ......................................... xx
+4.4 Language Justification ................................................. xx
+4.5 Requirement Specification .............................................. xx
+4.6 System Implementation and Deployment ................................... xx
+4.7 System Requirement ..................................................... xx
+4.8 System Evaluation ...................................................... xx
+4.9 Software Development and Testing Tools ................................ xx
+4.10 System Testing and Documentation ...................................... xx
+4.11 Results and Discussion ............................................... xx
+
+Chapter Five: Conclusion and Recommendations .............................. xx
+5.1 Conclusion ............................................................. xx
+5.2 Recommendation ......................................................... xx
+5.3 Contribution to Knowledge .............................................. xx
+
+References (APA 7) ........................................................ xx
+Appendix .................................................................. xx
+Data Collection Instrument ................................................. xx
+
+[PAGE BREAK]
+
+====================================================================
+LIST OF FIGURES (PLACEHOLDER)
+====================================================================
+
+Figure 3.1: High-level System Architecture ................................. xx
+Figure 3.2: Use Case Diagram ............................................... xx
+Figure 3.3: Activity Flow of Prediction Process ............................ xx
+Figure 3.4: Sequence Interaction Model ..................................... xx
+Figure 4.1: Home Interface ................................................. xx
+Figure 4.2: Prediction Output Interface .................................... xx
+Figure 4.3: Categories Interface ........................................... xx
+
+[PAGE BREAK]
+
+====================================================================
+LIST OF TABLES (PLACEHOLDER)
+====================================================================
+
+Table 3.1: Existing vs Proposed System Comparison .......................... xx
+Table 3.2: Functional Modules .............................................. xx
+Table 3.3: Proposed Database Tables ........................................ xx
+Table 3.4: Performance Metrics ............................................. xx
+Table 4.1: Functional Requirements ......................................... xx
+Table 4.2: Non-Functional Requirements ..................................... xx
+Table 4.3: Test Cases and Expected Outcomes ................................. xx
+
+[PAGE BREAK]
+
+====================================================================
+CHAPTER THREE: METHODOLOGY / SYSTEM ANALYSIS AND DESIGN
+====================================================================
+
+3.1 Introduction to System Analysis
+-----------------------------------
+System analysis in this project is the process of identifying the practical agricultural diagnosis problem, defining user and system requirements, and creating a design blueprint that guides implementation. The core issue addressed is delayed and inconsistent cassava leaf disease identification due to dependence on manual expert diagnosis.
+
+The analysis stage focused on:
+1. User categories and usage context.
+2. Constraints in low-resource agricultural environments.
+3. Data availability and image-based diagnosis feasibility.
+4. System response expectations and usability.
+5. Deployment pathways for local and remote access.
+
+The outcome of system analysis is a lightweight web architecture that accepts leaf image input and provides class prediction plus recommendation output.
+
+3.2 Research Methodology (Where Applicable)
+--------------------------------------------
+The project adopts a developmental and applied methodology with machine learning integration readiness.
+
+Method stages:
+1. Problem identification and domain framing.
+2. Literature review on cassava pathology and image-based disease detection.
+3. Requirement gathering from target user workflow.
+4. Dataset planning and model integration design.
+5. System prototyping with iterative validation.
+6. Testing and evaluation.
+7. Documentation and recommendation generation.
+
+Method type:
+- Quantitative for model performance evaluation (when real model is enabled).
+- Qualitative for usability and adoption assessment.
+
+3.3 Description of the Existing System
+--------------------------------------
+The existing diagnosis approach in many farming contexts is mostly manual and expert-dependent.
+
+Existing workflow:
+1. Farmer observes symptoms visually.
+2. Farmer waits for extension worker or expert consultation.
+3. Decision is made after delayed confirmation.
+
+Limitations:
+1. Delay in diagnosis and treatment.
+2. Inconsistent symptom interpretation.
+3. Limited expert availability in remote areas.
+4. Cost and transport burdens.
+5. Weak documentation and limited traceability.
+
+3.4 The Proposed System
+-----------------------
+The proposed system is a web-based cassava disease detection and advisory platform.
+
+Implemented capabilities:
+1. Browser-based access.
+2. Image upload pipeline.
+3. Prediction output rendering.
+4. Disease-specific description and treatment guidance.
+5. Informational pages for categories and system background.
+
+Target classes:
+1. Cassava Bacterial Blight.
+2. Cassava Brown Streak Disease.
+3. Cassava Green Mottle.
+4. Cassava Mosaic Disease.
+5. Healthy.
+
+Current prototype state:
+- Full prediction workflow is functional.
+- Mock predictor is currently used for simulation and UI flow validation.
+- Architecture supports integration with trained TensorFlow model.
+
+3.5 Significance and Challenges of the Proposed System
+-------------------------------------------------------
+Significance:
+1. Supports early screening and intervention.
+2. Reduces dependence on immediate expert presence.
+3. Provides practical recommendation output.
+4. Bridges AI research and agricultural usability.
+5. Useful for training, extension, and awareness.
+
+Challenges:
+1. Model accuracy depends on data quality and diversity.
+2. Real-world image conditions can reduce prediction reliability.
+3. Production deployment needs stronger security and scalability controls.
+4. User trust may require explainability and confidence calibration.
+5. Connectivity limitations can affect accessibility in rural regions.
+
+3.6 Data Collection
+-------------------
+Data collection covered both domain content and user/system requirements.
+
+Collected components:
+1. Disease symptom and treatment information.
+2. Target user workflow observations.
+3. Cassava leaf image data planning for classification.
+
+Quality controls recommended:
+1. Remove duplicates and invalid images.
+2. Verify labels before model training.
+3. Enforce train/validation/test split integrity.
+4. Track data provenance and class balance.
+
+3.7 Data Set Collection (if applicable)
+----------------------------------------
+Dataset design supports multi-class image classification.
+
+Dataset steps:
+1. Gather class-labeled cassava leaf images.
+2. Standardize image shape and pixel scale.
+3. Split dataset for training, validation, and testing.
+4. Apply augmentation for robust generalization.
+
+Suggested metadata:
+1. image_id
+2. class_label
+3. source
+4. capture_condition
+5. split
+
+3.8 System Design (Structural Design, Database Design and Specification, Interface Design)
+-------------------------------------------------------------------------------------------
+A. Structural Design
+1. Client layer: web browser interaction.
+2. Application layer: Flask route controller and business logic.
+3. Inference layer: prediction module/model service.
+4. Storage layer: uploaded file repository and optional persistent database.
+
+B. Database Design and Specification
+Current state:
+- File-based image storage.
+
+Proposed production schema:
+1. users table.
+2. predictions table.
+3. disease_reference table.
+4. feedback table.
+
+C. Interface Design
+Implemented pages:
+1. Home interface (upload and submit).
+2. Prediction output page.
+3. False/uncertain prediction fallback page.
+4. Disease categories page.
+5. About page.
+
+Design principles:
+1. Simplicity and clarity.
+2. Minimal interaction steps.
+3. Actionable output presentation.
+
+3.9 Design Methodology (Materials and Method)
+----------------------------------------------
+Materials:
+1. Python runtime and virtual environment.
+2. Flask, NumPy, TensorFlow-related libraries.
+3. HTML/CSS templates and static assets.
+4. Cassava disease image resources.
+
+Method:
+1. Requirement analysis.
+2. Route and upload workflow implementation.
+3. Prediction integration scaffold.
+4. Recommendation data mapping.
+5. Iterative testing and refinement.
+
+3.10 System Architecture
+------------------------
+Architecture summary:
+1. User sends image upload request.
+2. Flask validates and stores file.
+3. Predictor returns class and score.
+4. Controller maps class to recommendation data.
+5. Template engine renders output.
+
+Security and stability controls recommended:
+1. File type and size validation.
+2. Safe filename handling.
+3. Server-side exception management.
+4. HTTPS and secure deployment configuration.
+
+3.11 System UML Implementation
+------------------------------
+Use Case (textual):
+1. Upload leaf image.
+2. Request and view prediction.
+3. View disease categories.
+4. Access about information.
+5. Optional future feedback submission.
+
+Activity flow:
+1. Start.
+2. Open home page.
+3. Upload image.
+4. Submit request.
+5. Process and classify.
+6. Display result/fallback.
+7. End.
+
+Sequence model:
+User -> Browser -> Flask -> Predictor -> Template -> Browser -> User.
+
+Class concept:
+1. AppController.
+2. UploadService.
+3. PredictionService.
+4. DiseaseInfoRepository.
+
+3.12 Performance Evaluation Metrics (if applicable)
+----------------------------------------------------
+Machine learning metrics:
+1. Accuracy.
+2. Precision.
+3. Recall.
+4. F1-score.
+5. Confusion matrix.
+
+System metrics:
+1. Response time.
+2. Reliability rate.
+3. Throughput.
+4. User task completion efficiency.
+
+[PAGE BREAK]
+
+====================================================================
+CHAPTER FOUR: SYSTEM IMPLEMENTATION AND TESTING
+====================================================================
+
+4.1 Introduction
+----------------
+This chapter explains implementation details, technology choices, requirement mapping, deployment approach, testing process, and observed outcomes of the cassava disease detection web system.
+
+4.2 Language Implementation
+---------------------------
+Backend implementation:
+1. Python with Flask for HTTP routing and request handling.
+2. NumPy and TensorFlow-compatible stack for prediction computation.
+
+Frontend implementation:
+1. HTML template inheritance structure.
+2. CSS-based styling and static resource management.
+
+4.3 Choice of Programming Language
+----------------------------------
+Python was chosen due to:
+1. Extensive ML ecosystem.
+2. Fast development cycle.
+3. Strong readability and maintainability.
+4. Easy web and AI integration.
+
+4.4 Language Justification
+--------------------------
+Python + Flask provides a practical balance between prototype speed and production migration capability. It supports rapid academic delivery while enabling later transition to robust deployment stack.
+
+4.5 Requirement Specification (Functional and Non-functional Requirements)
+---------------------------------------------------------------------------
+Functional requirements:
+1. Upload cassava leaf image.
+2. Process request and generate prediction.
+3. Display class with confidence-like score.
+4. Show disease description and treatment recommendation.
+5. Provide categories and about pages.
+
+Non-functional requirements:
+1. Usability.
+2. Reliability.
+3. Performance.
+4. Maintainability.
+5. Portability.
+6. Security.
+
+4.6 System Implementation and Deployment
+----------------------------------------
+Implementation summary:
+1. Project structure created with backend, templates, and static assets.
+2. Dependency manifest maintained via requirements.txt.
+3. Startup scripts prepared for simple execution.
+
+Deployment pathways:
+1. Localhost demo.
+2. Ngrok-enabled public demonstration.
+3. Production suggestion: Gunicorn + reverse proxy + HTTPS.
+
+4.7 System Requirement
+----------------------
+Hardware (minimum):
+1. Dual-core CPU.
+2. 4 GB RAM.
+
+Software:
+1. Python 3.x.
+2. Flask and related dependencies.
+3. Browser (Chrome/Edge/Firefox).
+
+4.8 System Evaluation
+---------------------
+Evaluation focused on:
+1. Functional correctness.
+2. End-to-end workflow completion.
+3. Output usefulness and readability.
+4. Operational stability during repeated tests.
+
+4.9 Software Development and Testing Tools (if applicable)
+----------------------------------------------------------
+1. Visual Studio Code.
+2. Python virtual environment.
+3. pip package manager.
+4. Flask development server.
+5. Browser developer tools.
+6. Ngrok for remote demonstration.
+
+4.10 System Testing and Documentation
+-------------------------------------
+Testing included:
+1. Route accessibility testing.
+2. Upload and result rendering testing.
+3. Fallback behavior testing.
+4. Basic usability checks.
+
+Documentation artifacts:
+1. Source files and comments.
+2. Dependency file.
+3. Startup scripts.
+4. Chapter-based report text.
+
+4.11 Results and Discussion (if applicable)
+--------------------------------------------
+Key observations:
+1. The application successfully demonstrates end-to-end diagnosis workflow.
+2. Advisory output improves user value beyond pure classification.
+3. Current simulation predictor supports workflow validation.
+4. Real model activation is required for validated scientific performance reporting.
+
+[PAGE BREAK]
+
+====================================================================
+CHAPTER FIVE: CONCLUSION AND RECOMMENDATIONS
+====================================================================
+
+5.1 Conclusion
+--------------
+The project achieved its primary objective by designing and implementing a web-based cassava leaf disease detection support system. The system demonstrates technical feasibility and practical agricultural relevance through upload-based diagnosis workflow and recommendation rendering.
+
+5.2 Recommendation
+------------------
+1. Integrate and validate real TensorFlow model inference.
+2. Add strict upload validation and improved security controls.
+3. Implement database-backed prediction history.
+4. Introduce multilingual outputs for local communities.
+5. Conduct field-based pilot evaluation.
+6. Add explainability and confidence calibration features.
+
+5.3 Contribution to Knowledge
+-----------------------------
+1. Demonstrates practical AI-assisted disease screening architecture.
+2. Provides a reusable implementation blueprint for agricultural diagnosis tools.
+3. Contributes an academically structured case of system analysis-to-deployment in precision agriculture software.
+
+[PAGE BREAK]
+
+====================================================================
+REFERENCES (APA 7)
+====================================================================
+
+Alzubaidi, L., Zhang, J., Humaidi, A. J., Al-Dujaili, A., Duan, Y., Al-Shamma, O., Santamaria, J., Fadhel, M. A., Al-Amidie, M., and Farhan, L. (2021). Review of deep learning: Concepts, CNN architectures, challenges, applications, future directions. Journal of Big Data, 8(1), Article 53. https://doi.org/10.1186/s40537-021-00444-8
+
+Chollet, F. (2021). Deep learning with Python (2nd ed.). Manning Publications.
+
+Food and Agriculture Organization of the United Nations. (n.d.). Cassava. FAO. Retrieved April 22, 2026, from https://www.fao.org
+
+LeCun, Y., Bengio, Y., and Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539
+
+Mohanty, S. P., Hughes, D. P., and Salathe, M. (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7, Article 1419. https://doi.org/10.3389/fpls.2016.01419
+
+Pallets. (n.d.). Flask documentation. Retrieved April 22, 2026, from https://flask.palletsprojects.com/
+
+TensorFlow. (n.d.). TensorFlow Hub tutorial: Image classification with cropnet cassava disease. Retrieved April 22, 2026, from https://www.tensorflow.org/hub/tutorials/cropnet_cassava
+
+World Bank. (n.d.). World Bank agriculture and food resources. Retrieved April 22, 2026, from https://www.worldbank.org/en/topic/agriculture
+
+[PAGE BREAK]
+
+====================================================================
+APPENDIX
+====================================================================
+
+APPENDIX A: DATA COLLECTION INSTRUMENT
+--------------------------------------
+
+Instrument type:
+- Semi-structured questionnaire and observation checklist.
+
+Target participants:
+- Farmers, extension workers, students, agronomy stakeholders.
+
+Section A: Demographic/Profile
+1. Role:
+2. Years of experience:
+3. Location:
+4. Device access:
+5. Connectivity level:
+
+Section B: Current Practice
+1. How is cassava disease currently identified?
+2. Average time to get expert support?
+3. Common challenges in diagnosis?
+
+Section C: Acceptance and Usability
+1. Ease of image upload.
+2. Clarity of prediction result.
+3. Usefulness of treatment recommendation.
+4. Willingness to adopt system in routine use.
+
+Section D: Likert Scale Items (1-5)
+1. Interface is easy to use.
+2. Prediction output is understandable.
+3. Recommendation is practical.
+4. Response time is acceptable.
+5. I trust the system as first-level support.
+
+Section E: Open Feedback
+1. Suggested improvements.
+2. Constraints to adoption.
+3. Desired additional features.
+
+APPENDIX B: OPERATIONAL USER GUIDE
+-----------------------------------
+1. Activate virtual environment.
+2. Install dependencies.
+3. Run start script.
+4. Open local URL.
+5. Upload image.
+6. Read prediction and recommendation.
+
+APPENDIX C: FORMAT CHECKLIST BEFORE PRINTING/SUBMISSION
+--------------------------------------------------------
+1. Replace all placeholders (name, department, dates).
+2. Update preliminary page numbering style.
+3. Auto-generate table of contents in Word.
+4. Insert actual figures/tables and update captions.
+5. Verify reference list against in-text citations.
+6. Ensure line spacing, margin, and font follow department guide.
+
+END OF TEMPLATE DOCUMENT.

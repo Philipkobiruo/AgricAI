@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Diagnosis Result{% endblock %}
+
+{% block content %}
+<div class="prediction-page">
+  <div class="result-container">
+
+    <!-- GAUGE PANEL -->
+    <div class="glass-card result-gauge-panel reveal">
+      <div class="gauge-title">Confidence Score</div>
+      <canvas id="gauge-canvas" width="220" height="140"></canvas>
+      <div class="gauge-value" id="gauge-display">0%</div>
+      <div class="gauge-label">Model Certainty</div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--glass-border)">
+        <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem">Model</div>
+        <div style="font-family:var(--font-head);font-size:0.78rem;color:var(--secondary)">CropNet-MobileNetV3</div>
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem">TensorFlow · Keras</div>
+      </div>
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="glass-card result-info-panel reveal" style="transition-delay:0.15s">
+      <div class="result-tag">
+        <span class="result-tag-dot"></span>
+        Diagnosis Complete
+      </div>
+
+      <div class="result-disease {{ disease_class }}" id="result-disease-name">
+        {{ prediction }}
+      </div>
+
+      <div class="result-severity" id="severity-row"></div>
+
+      <div class="result-description" id="result-desc">
+        {{ description }}
+      </div>
+
+      <div class="treatment-box">
+        <div class="treatment-heading">Recommended Action</div>
+        <div class="treatment-text" id="treatment-text">{{ treatment }}</div>
+      </div>
+
+      <div class="result-actions">
+        <a href="{{ url_for('home_page') }}" class="btn-neon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5"/></svg>
+          <span>Try Another Leaf</span>
+        </a>
+        <a href="{{ url_for('categories_page') }}" class="btn-ghost">View All Diseases</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── GAUGE ANIMATION ─────────────────────────────
+const prob = {{ prediction_probability }};
+const canvas = document.getElementById('gauge-canvas');
+const ctx = canvas.getContext('2d');
+const display = document.getElementById('gauge-display');
+
+function drawGauge(pct) {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2, cy=H-10, r=90;
+  const startA = Math.PI, endA = 2*Math.PI;
+
+  // BG arc
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,startA,endA);
+  ctx.strokeStyle = 'rgba(0,255,136,0.1)';
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Color based on percent
+  const color = pct >= 80 ? '#00ff88' : pct >= 60 ? '#00d4ff' : '#ff6b35';
+  const endAnim = startA + (pct/100) * Math.PI;
+
+  // Glow arc
+  ctx.shadowBlur = 20;
+  ctx.shadowColor = color;
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,startA,endAnim);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Tick marks
+  for(let i=0;i<=10;i++) {
+    const a = Math.PI + (i/10)*Math.PI;
+    const x1 = cx + (r-20)*Math.cos(a), y1 = cy + (r-20)*Math.sin(a);
+    const x2 = cx + (r-8)*Math.cos(a), y2 = cy + (r-8)*Math.sin(a);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle = 'rgba(0,255,136,0.25)'; ctx.lineWidth=1; ctx.stroke();
+  }
+}
+
+let cur=0;
+function animGauge() {
+  if(cur<prob) {
+    cur = Math.min(cur+1.2, prob);
+    drawGauge(cur);
+    display.textContent = Math.round(cur) + '%';
+    requestAnimationFrame(animGauge);
+  }
+}
+drawGauge(0);
+setTimeout(animGauge, 800);
+
+// ── SEVERITY DOTS ────────────────────────────────
+const name = document.getElementById('result-disease-name').textContent.trim();
+const row  = document.getElementById('severity-row');
+const isHealthy = name.toLowerCase().includes('healthy');
+const level = isHealthy ? 0 : prob >= 85 ? 3 : prob >= 70 ? 2 : 1;
+const labels = ['Healthy','Low Concern','Moderate','High Severity'];
+const cls    = ['active-low','active-low','active-med','active-high'];
+
+row.innerHTML = `<span class="severity-label">Severity:</span><div class="severity-dots">${
+  [1,2,3].map(i=>`<div class="severity-dot ${level>=i?cls[level]:''}"></div>`).join('')
+}</div><span class="severity-label">${labels[level]}</span>`;
+</script>
+{% endblock %}
